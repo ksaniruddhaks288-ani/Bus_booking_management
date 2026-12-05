@@ -14,6 +14,7 @@ public class BusBooking {
     private Integer bookingId;
 
     @NotBlank(message = "Passenger name is required")
+    @Pattern(regexp = "^[a-zA-Z ]+$", message = "Passenger name must contain only letters and spaces")
     @Column(nullable = false)
     private String passengerName;
 

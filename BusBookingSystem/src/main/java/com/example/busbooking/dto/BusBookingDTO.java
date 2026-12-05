@@ -9,6 +9,7 @@ public class BusBookingDTO {
     private Integer bookingId;
 
     @NotBlank(message = "Passenger name cannot be blank")
+    @Pattern(regexp = "^[a-zA-Z ]+$", message = "Passenger name must contain only letters and spaces")
     private String passengerName;
 
     @NotBlank(message = "Bus number cannot be blank")

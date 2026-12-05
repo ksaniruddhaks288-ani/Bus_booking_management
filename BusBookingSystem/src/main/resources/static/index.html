@@ -49,7 +49,6 @@
                         </div>
                         <div class="col-md-4">
                             <label class="form-label text-muted small fw-bold">Bus Number</label>
-                            <!-- This now shows the actual assigned bus -->
                             <input type="text" class="form-control readonly-input" id="busNumberDisplay" value="Select Route First" readonly>
                             <input type="hidden" id="busNumber" value="">
                         </div>
@@ -182,7 +181,6 @@
     let allBookingsData = []; 
     let currentlySelectedSeat = null;
 
-    // List of all available buses in the fleet
     const availableBuses = ["MH-12-1234", "MH-14-5678", "KA-01-9999", "DL-01-1111"];
 
     const today = new Date().toISOString().split('T')[0];
@@ -191,10 +189,18 @@
 
     // --- PROFESSOR REQUIREMENT: Name Validation via Event Listener ---
     const nameInput = document.getElementById('passengerName');
+    
+    // Block invalid characters on input (typing or pasting)
     nameInput.addEventListener('input', function(e) {
-        // Replace any character that is NOT a letter or space with nothing
-        // This instantly removes numbers and special characters as they type
         this.value = this.value.replace(/[^a-zA-Z ]/g, "");
+    });
+
+    // Block invalid keys on keypress (prevents even the split-second appearance)
+    nameInput.addEventListener('keypress', function(e) {
+        const char = String.fromCharCode(e.which);
+        if (!/[a-zA-Z ]/.test(char)) {
+            e.preventDefault(); // Stop the key from being typed
+        }
     });
 
     async function loadCities() {
@@ -260,7 +266,6 @@
         currentlySelectedSeat = null;
         document.getElementById('selectedSeat').value = '';
 
-        // Auto-assign a specific bus from the fleet based on the route
         let assignedBus = "Select Route First"; 
         if (source && destination) {
             const routeString = source + destination;
@@ -268,20 +273,16 @@
             for (let i = 0; i < routeString.length; i++) {
                 charSum += routeString.charCodeAt(i);
             }
-            // Pick one of the actual buses
             assignedBus = availableBuses[charSum % availableBuses.length];
         }
 
-        // Update the UI to show the real bus number
         document.getElementById('busNumber').value = assignedBus;
         document.getElementById('busNumberDisplay').value = assignedBus;
 
-        // If no date or route is selected, don't draw seats
         if (!travelDate || !source || !destination) {
             return;
         }
 
-        // Fetch booked seats for this specific bus and date
         let bookedSeats = [];
         try {
             const response = await fetch(`${API_URL}/reports/date?travelDate=${travelDate}`);
@@ -290,7 +291,6 @@
             bookedSeats = busBookings.map(b => b.seatNumber);
         } catch (e) { console.error(e); }
 
-        // Draw the seats
         for (let i = 1; i <= 30; i++) {
             const seat = document.createElement('div');
             const isBooked = bookedSeats.includes(i);
