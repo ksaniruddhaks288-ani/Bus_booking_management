@@ -189,6 +189,14 @@
     document.getElementById('travelDate').setAttribute('min', today);
     document.getElementById('editTravelDate').setAttribute('min', today);
 
+    // --- PROFESSOR REQUIREMENT: Name Validation via Event Listener ---
+    const nameInput = document.getElementById('passengerName');
+    nameInput.addEventListener('input', function(e) {
+        // Replace any character that is NOT a letter or space with nothing
+        // This instantly removes numbers and special characters as they type
+        this.value = this.value.replace(/[^a-zA-Z ]/g, "");
+    });
+
     async function loadCities() {
         try {
             const response = await fetch(ROUTES_API);
@@ -427,6 +435,14 @@
         const errorDiv = document.getElementById('errorMessage');
         errorDiv.innerHTML = ''; 
 
+        // --- PROFESSOR REQUIREMENT: Safety Net on Submit ---
+        const passengerName = document.getElementById('passengerName').value.trim();
+        if (passengerName.length === 0) {
+            errorDiv.className = "error-msg text-center";
+            errorDiv.innerHTML = "Please enter a valid passenger name (letters only).";
+            return;
+        }
+
         if (!document.getElementById('selectedSeat').value) {
             errorDiv.className = "error-msg text-center";
             errorDiv.innerHTML = "Please select a seat from the map.";
@@ -434,7 +450,7 @@
         }
 
         const bookingData = {
-            passengerName: document.getElementById('passengerName').value,
+            passengerName: passengerName,
             busNumber: document.getElementById('busNumber').value,
             busType: document.getElementById('busType').value,
             source: document.getElementById('source').value,
