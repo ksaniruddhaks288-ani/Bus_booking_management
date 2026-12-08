@@ -57,6 +57,14 @@ Base path: `/api/v1/bus-bookings`
 }
 ```
 
+## 📸 Project Screenshots
+
+### 🏠 Home Page
+![Home Page](Screenshot%202026-12-08%20104434.png)
+
+### ✏️ Edit Booking Screen
+![Edit Booking](Screenshot%202026-12-08%20104450.png)
+
 Use a travel date that is today or later. Seat numbers must be from 1 to 50. Source and destination must differ. The same seat cannot be booked twice on the same bus for the same travel date.
 
 ## Notes
